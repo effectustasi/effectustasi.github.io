@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ahmet Efe Köroğlu portfolyo</title>
+<meta name="claude:search" content="Bir 3D sanatçısının kişisel portfolyo sitesi: sinematik karakter animasyonları, Galatasaray forma tasarımı, araç render'ı ve gerçekçi portre render'ları. Ziyaretçi dev başlıklı bir iş dizininden projelere geçer, dikey videoları izler, açıklamaları ve izlenme sayılarını okur. Kırık beyaz zemin, siyah sıkışık başlıklar ve kırmızı vurgu ile editoryal, Awwwards tarzı bir showreel sayfası.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ecebe6;--ink:#111;--mute:#5d5b57;--line:#111;--red:#d5001c;--dark:#0b0b0b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Big Shoulders Display",Impact,"Arial Narrow",sans-serif;font-weight:900;line-height:.98;margin:0;letter-spacing:0}
+a{color:inherit}
+video,img{display:block;max-width:100%}
+.pad{padding-inline:max(3vw,16px)}
+
+/* bar */
+nav{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:10px}
+nav a{text-decoration:none;font-weight:500;padding:8px 0}
+nav .links{display:flex;gap:22px;flex-wrap:wrap}
+nav .links a:hover,nav .links a:focus-visible{color:var(--red)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--red);margin-inline-end:8px;vertical-align:1px}
+
+/* hero */
+.hero{padding-top:clamp(20px,4vw,48px)}
+.hero h1{font-size:clamp(60px,14.6vw,236px);text-transform:uppercase;line-height:1.02}
+.hero h1 span{display:block}
+.hero h1 .r{text-align:right}
+.strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(6px,1vw,14px);margin-block:clamp(16px,2.4vw,32px)}
+.strip a{position:relative;aspect-ratio:9/16;background:var(--dark);overflow:hidden;text-decoration:none}
+.strip video{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.strip a:hover video,.strip a:focus-visible video{transform:scale(1.04)}
+.strip span{position:absolute;left:10px;bottom:8px;color:#fff;font-weight:600;font-size:14px;text-shadow:0 1px 6px #000}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,4vw,64px);border-top:1px solid var(--line);padding-block:clamp(20px,3vw,40px)}
+.intro p{margin:0;font-size:clamp(20px,2.2vw,30px);line-height:1.25;font-weight:500;max-width:30ch}
+.intro .tools{color:var(--mute);font-size:16px;line-height:1.7}
+
+/* index */
+.index{border-top:1px solid var(--line)}
+.index a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:16px;border-bottom:1px solid var(--line);padding-block:clamp(10px,1.4vw,18px);text-decoration:none;transition:color .2s,padding .3s}
+.index .big{font-size:clamp(38px,6.6vw,100px);text-transform:uppercase;line-height:1}
+.index small{font-size:15px;color:var(--mute);text-align:right;padding-bottom:.4em}
+.index b{display:block;color:var(--ink);font-size:clamp(18px,1.8vw,24px);font-weight:600}
+.index a:hover,.index a:focus-visible{color:var(--red);padding-inline-start:clamp(8px,2vw,28px)}
+.index a:hover b{color:var(--red)}
+
+/* projects */
+.proj{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,64px);padding-block:clamp(40px,7vw,112px);border-bottom:1px solid var(--line)}
+.proj.dark{background:var(--dark);color:#f1efe9;border-color:var(--dark)}
+.proj.dark .meta div,.proj.dark .note{color:#a8a59e}
+.proj.dark .meta{border-color:#333}.proj.dark .meta>div{border-color:#333}
+.frame{position:sticky;top:76px;align-self:start;aspect-ratio:9/16;max-height:calc(100vh - 100px);background:#000;justify-self:center;width:100%;max-width:460px;overflow:hidden}
+.frame video{width:100%;height:100%;object-fit:cover;cursor:pointer}
+.snd{position:absolute;right:10px;bottom:10px;min-height:44px;padding:0 14px;border:0;background:#fff;color:#000;font:600 14px "Inter Tight",sans-serif;cursor:pointer}
+.snd:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.kind{font-weight:600;color:var(--red);margin-bottom:14px}
+.proj h2{font-size:clamp(52px,7.6vw,124px);text-transform:uppercase;line-height:.98;margin-bottom:clamp(20px,2.6vw,36px)}
+.proj p{font-size:clamp(17px,1.4vw,19px);max-width:56ch;margin:0 0 16px}
+.num{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;font-size:clamp(72px,10vw,160px);line-height:1;color:var(--red);margin-block:clamp(24px,3vw,44px) 10px}
+.numl{font-weight:600;margin-bottom:clamp(20px,3vw,36px)}
+.meta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);border-top:1px solid var(--line);max-width:620px}
+.meta>div{padding:12px 0;border-bottom:1px solid var(--line)}
+.meta>div:nth-child(odd){color:var(--mute)}
+.note{font-size:15px;color:var(--mute);max-width:56ch;margin-top:18px}
+.note a{color:inherit;font-weight:600}
+
+/* portraits */
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,28px);margin-top:clamp(24px,3vw,40px)}
+.duo .frame{position:relative;top:auto;max-width:none;max-height:none}
+.duo h3{font-size:clamp(36px,4.4vw,64px);text-transform:uppercase;margin:20px 0 10px}
+.duo p{font-size:16px;margin:0 0 10px}
+.duo .big{color:var(--red);font-size:clamp(40px,4.6vw,68px);line-height:1;margin-top:10px}
+#portre{display:block}
+#portre .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:end}
+
+/* footer */
+footer{background:var(--red);color:#fff;padding-block:clamp(40px,7vw,96px) 24px}
+footer .big{line-height:1;font-size:clamp(44px,11vw,190px);text-transform:uppercase;text-decoration:none;display:block;word-break:break-word}
+footer .big:hover,footer .big:focus-visible{color:#111}
+footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;margin-top:clamp(24px,4vw,56px);border-top:1px solid rgba(255,255,255,.5);padding-top:16px;font-weight:500}
+footer .row a{text-decoration:none}
+
+@media(max-width:860px){
+ .proj,.intro,#portre .head{grid-template-columns:minmax(0,1fr)}
+ .frame{position:relative;top:auto;max-width:420px}
+ .strip{grid-template-columns:repeat(5,minmax(120px,1fr));overflow-x:auto;scroll-snap-type:x mandatory}
+ .strip a{scroll-snap-align:start}
+ nav .links a:not(.ig){display:none}
+ .index small{display:none}
+}
+@media(max-width:560px){.duo{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.strip video,.index a{transition:none}}
+</style>
+</head>
+<body>
+
+<nav class="pad"><a href="#top"><span class="dot"></span>Ahmet Efe Köroğlu</a>
+ <div class="links"><a href="#isler">İşler</a><a href="#icardi">Icardi</a><a href="#forma">Formalar</a><a href="#gta6">GTA 6</a><a href="#portre">Portreler</a><a href="#bmw">BMW M5</a><a class="ig" href="https://www.instagram.com/effectustasii/">Instagram ↗</a></div>
+</nav>
+
+<header id="top" class="hero pad">
+ <h1><span>Ahmet Efe</span><span class="r">Köroğlu</span></h1>
+ <div class="strip">
+  <a href="#icardi"><video src="icardi.mp4" poster="icardi.jpg" autoplay muted loop playsinline></video><span>Icardi – Skyfall</span></a>
+  <a href="#forma"><video src="forma.mp4" poster="forma.jpg" autoplay muted loop playsinline></video><span>Formalar</span></a>
+  <a href="#gta6"><video src="gta6.mp4" poster="gta6.jpg" autoplay muted loop playsinline></video><span>GTA 6</span></a>
+  <a href="#portre"><video src="portre_osimhen.mp4" poster="portre_osimhen.jpg" autoplay muted loop playsinline></video><span>Portreler</span></a>
+  <a href="#bmw"><video src="bmw.mp4" poster="bmw.jpg" autoplay muted loop playsinline></video><span>BMW M5</span></a>
+ </div>
+ <div class="intro">
+  <p>3D karakter animasyonu, simülasyon ve sinematik render. Modelden kurguya, her işi baştan sona tek başıma üretiyorum.</p>
+  <div class="tools">Blender · Unreal Engine 5 · Houdini · Cascadeur · CLO 3D · Marvelous Designer · 3ds Max · Substance Painter · Photoshop · After Effects · Premiere Pro</div>
+ </div>
+</header>
+
+<section id="isler" class="index pad" aria-label="İş dizini">
+ <a href="#icardi"><span class="big" lang="en">Icardi – Skyfall</span><small><b>748 bin</b>izlenme</small></a>
+ <a href="#forma"><span class="big">Galatasaray forma öngösterimi</span><small><b>2 milyon+</b>görüntülenme</small></a>
+ <a href="#gta6"><span class="big">GTA 6 fragman sahnesi</span><small><b>21 bin+</b>izlenme</small></a>
+ <a href="#portre"><span class="big">Portreler</span><small><b>6.800+</b>izlenme</small></a>
+ <a href="#bmw"><span class="big">BMW M5 E60</span><small><b>1.300+</b>izlenme</small></a>
+</section>
+
+<section id="icardi" class="proj dark pad">
+ <div class="frame"><video src="icardi.mp4" poster="icardi.jpg" muted loop playsinline preload="none"></video><button class="snd" type="button">Sesi aç</button></div>
+ <div>
+  <div class="kind">Sinematik 3D karakter animasyonu</div>
+  <h2 lang="en">Mauro Icardi – Skyfall</h2>
+  <p>Mauro Icardi'nin Galatasaray'dan ayrılışını anlatan, "Skyfall" eşliğinde kurgulanmış kişisel bir sinematik çalışma. Karakterin modellenmesi, rig'i, kıyafet simülasyonu, animasyonu, ışıklandırması, render'ı ve kurgusu tamamen bana ait.</p>
+  <div class="num">748 bin</div><div class="numl">Instagram izlenmesi · 71 bin+ beğeni · 1.100+ yorum</div>
+  <div class="meta"><div>Rol</div><div>Modelleme, rig, simülasyon, animasyon, render, kurgu</div><div>Araçlar</div><div>Unreal Engine 5, Blender, Substance Painter, Houdini, CLO 3D, Premiere Pro</div></div>
+  <p class="note">Fan çalışması, ticari değildir. <a href="https://www.instagram.com/reel/Db9dKFqoFh3/">Instagram'da izle ↗</a></p>
+ </div>
+</section>
+
+<section id="forma" class="proj pad">
+ <div class="frame"><video src="forma.mp4" poster="forma.jpg" muted loop playsinline preload="none"></video><button class="snd" type="button">Sesi aç</button></div>
+ <div>
+  <div class="kind">Forma tasarımı ve görselleştirme</div>
+  <h2>Galatasaray 2025-26 forma öngösterimi</h2>
+  <p>Galatasaray Futbol Kulübü'nün 2025-26 sezonu formalarını, sızdırılmış görsellerden elde edilen referanslar doğrultusunda gerçeğe yakın şekilde yeniden yorumlayarak dijital ortamda tasarladım: parçalı ev forması, beyaz deplasman ve bordo alternatif forma. Modelleme, görselleştirme ve sunum süreçlerinin tamamını ben yürüttüm; tasarımları oluşturduğum sanal stüdyo ortamında sergiledim.</p>
+  <div class="num">2 milyon+</div><div class="numl">toplam görüntülenme</div>
+  <div class="meta"><div>Rol</div><div>Modelleme, görselleştirme, sunum</div><div>Araçlar</div><div>CLO 3D, Blender, Photoshop, After Effects, Premiere Pro</div></div>
+  <p class="note">Başta haber sayfaları olmak üzere birçok hesapta paylaşıldı; görüntülenme bu paylaşımların toplamıdır. Fan çalışması, ticari değildir. <a href="https://www.instagram.com/p/DJM-yrlofaw/">Instagram'da izle ↗</a></p>
+ </div>
+</section>
+
+<section id="gta6" class="proj dark pad">
+ <div class="frame"><video src="gta6.mp4" poster="gta6.jpg" muted loop playsinline preload="none"></video><button class="snd" type="button">Sesi aç</button></div>
+ <div>
+  <div class="kind">Fizik tabanlı karakter animasyonu</div>
+  <h2>GTA 6 fragman sahnesi</h2>
+  <p>GTA 6 fragmanında çok konuşulan akrobatik hareket sahnesini sıfırdan yeniden canlandırdığım kişisel bir animasyon çalışması. Hareketin zamanlaması ve ağırlığı Cascadeur'da fizik tabanlı olarak kuruldu, kıyafetler CLO 3D ve Houdini ile simüle edildi, sahne Blender'da ışıklandırılıp render alındı.</p>
+  <div class="num">21 bin+</div><div class="numl">Instagram izlenmesi</div>
+  <div class="meta"><div>Rol</div><div>Animasyon, kumaş simülasyonu, ışık, render</div><div>Araçlar</div><div>Blender, Cascadeur, Houdini, CLO 3D</div></div>
+  <p class="note">Fan çalışması, ticari değildir. <a href="https://www.instagram.com/reel/DcwpWjvo4gq/">Instagram'da izle ↗</a></p>
+ </div>
+</section>
+
+<section id="portre" class="proj pad">
+ <div class="head">
+  <div><div class="kind">Gerçekçi dijital insan</div><h2>Portreler</h2></div>
+  <p>Kil modelden dokulu son render'a: cilt, saç, dövmeler ve kıyafet. Modellerin hepsi rig'li ve animasyona hazır.</p>
+ </div>
+ <div class="duo">
+  <div>
+   <div class="frame"><video src="portre_icardi.mp4" poster="portre_icardi.jpg" muted loop playsinline preload="none"></video></div>
+   <h3 lang="en">Mauro Icardi</h3>
+   <p>Skyfall animasyonunda kullanılan karakter modeli. Blender, Substance Painter, Unreal Engine 5, CLO 3D.</p>
+   <div class="big">3.300+</div><p class="note">izlenme · <a href="https://www.instagram.com/reel/DadVeB5I82D/">Instagram ↗</a></p>
+  </div>
+  <div>
+   <div class="frame"><video src="portre_osimhen.mp4" poster="portre_osimhen.jpg" muted loop playsinline preload="none"></video></div>
+   <h3 lang="en">Victor Osimhen</h3>
+   <p>Devam eden çalışma. Detaylar ve mekanikler Blender ile Unreal Engine 5 arasında geliştiriliyor.</p>
+   <div class="big">3.500+</div><p class="note">izlenme · <a href="https://www.instagram.com/reel/Daa87rxISmN/">Instagram ↗</a></p>
+  </div>
+ </div>
+</section>
+
+<section id="bmw" class="proj dark pad">
+ <div class="frame"><video src="bmw.mp4" poster="bmw.jpg" muted loop playsinline preload="none"></video><button class="snd" type="button">Sesi aç</button></div>
+ <div>
+  <div class="kind">Sinematik araç render'ı</div>
+  <h2>BMW M5 E60</h2>
+  <p>Galatasaray taraftarlarının bir dönem profil fotoğrafı yaptığı kırmızı BMW M5 E60'ın Blender'da yeniden canlandırılması. Sahne kurgusu, kamera hareketleri, araç boyası ve yansımaların materyal ayarı, ışıklandırma ve Cycles render'ı bana ait.</p>
+  <div class="num">1.300+</div><div class="numl">Instagram izlenmesi</div>
+  <div class="meta"><div>Rol</div><div>Sahne, kamera, materyal, ışık, render</div><div>Araçlar</div><div>Blender (Cycles), Premiere Pro</div></div>
+  <p class="note"><a href="https://www.instagram.com/reel/Daf8Os4oFTU/">Instagram'da izle ↗</a></p>
+ </div>
+</section>
+
+<footer class="pad">
+ <div>Birlikte çalışalım</div>
+ <a class="big" lang="en" href="https://www.instagram.com/effectustasii/">@effectustasii ↗</a>
+ <div class="row"><span>Ahmet Efe Köroğlu · 3D sanatçı</span><a href="https://ahmetkoroglu.myportfolio.com/">Adobe Portfolio ↗</a><a href="#top">Başa dön ↑</a></div>
+</footer>
+
+<script>{
+const vids=[...document.querySelectorAll('.proj video')];
+const io=new IntersectionObserver(es=>{for(const e of es){const v=e.target;if(e.isIntersecting){v.play().catch(()=>{})}else{v.pause()}}},{threshold:.35});
+vids.forEach(v=>io.observe(v));
+const toggle=b=>{const v=b.parentElement.querySelector('video');v.muted=!v.muted;if(!v.muted){vids.forEach(o=>{if(o!==v){o.muted=true;const ob=o.parentElement.querySelector('.snd');if(ob)ob.textContent='Sesi aç'}});v.play().catch(()=>{})}b.textContent=v.muted?'Sesi aç':'Sesi kapat'};
+document.querySelectorAll('.snd').forEach(b=>b.addEventListener('click',()=>toggle(b)));
+document.querySelectorAll('.proj .frame video').forEach(v=>v.addEventListener('click',()=>{const b=v.parentElement.querySelector('.snd');if(b)toggle(b);else v.paused?v.play():v.pause()}));
+}</script>
+</body>
+</html>
