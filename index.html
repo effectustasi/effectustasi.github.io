@@ -76,6 +76,18 @@ nav .links a:hover,nav .links a:focus-visible{color:var(--red)}
 #portre{display:block}
 #portre .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:end}
 
+/* istanbul */
+#istanbul{display:block}
+#istanbul .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:end}
+.is{margin-top:clamp(32px,5vw,72px)}
+.is h3{font-size:clamp(36px,4.4vw,64px);text-transform:uppercase;margin-bottom:10px}
+.cift{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1.2vw,18px);margin-top:18px}
+.cift figure{margin:0}
+.cift img{width:100%;height:auto}
+.cift figcaption{font-weight:600;font-size:15px;padding-top:8px}
+.is.dik .cift{max-width:900px}
+#istanbul .meta{margin-top:clamp(32px,5vw,64px)}
+
 /* footer */
 footer{background:var(--red);color:#fff;padding-block:clamp(40px,7vw,96px) 24px}
 footer .big{line-height:1;font-size:clamp(44px,11vw,190px);text-transform:uppercase;text-decoration:none;display:block;word-break:break-word}
@@ -84,7 +96,7 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;m
 footer .row a{text-decoration:none}
 
 @media(max-width:860px){
- .proj,.intro,#portre .head{grid-template-columns:minmax(0,1fr)}
+ .proj,.intro,#portre .head,#istanbul .head{grid-template-columns:minmax(0,1fr)}
  .frame{position:relative;top:auto;max-width:420px}
  .strip{grid-template-columns:repeat(5,minmax(120px,1fr));overflow-x:auto;scroll-snap-type:x mandatory}
  .strip a{scroll-snap-align:start}
@@ -98,7 +110,7 @@ footer .row a{text-decoration:none}
 <body>
 
 <nav class="pad"><a href="#top"><span class="dot"></span>Ahmet Efe Köroğlu</a>
- <div class="links"><a href="#isler">İşler</a><a href="#icardi">Icardi</a><a href="#forma">Formalar</a><a href="#gta6">GTA 6</a><a href="#portre">Portreler</a><a href="#bmw">BMW M5</a><a class="ig" href="https://www.instagram.com/effectustasii/">Instagram ↗</a></div>
+ <div class="links"><a href="#isler">İşler</a><a href="#istanbul">İstanbul</a><a href="#icardi">Icardi</a><a href="#forma">Formalar</a><a href="#gta6">GTA 6</a><a href="#portre">Portreler</a><a href="#bmw">BMW M5</a><a class="ig" href="https://www.instagram.com/effectustasii/">Instagram ↗</a></div>
 </nav>
 
 <header id="top" class="hero pad">
@@ -117,11 +129,35 @@ footer .row a{text-decoration:none}
 </header>
 
 <section id="isler" class="index pad" aria-label="İş dizini">
+ <a href="#istanbul"><span class="big">İstanbul 3D</span><small><b>Bina ve yol</b>yeniden kurulum</small></a>
  <a href="#icardi"><span class="big" lang="en">Icardi – Skyfall</span><small><b>748 bin</b>izlenme</small></a>
  <a href="#forma"><span class="big">Galatasaray forma öngösterimi</span><small><b>2 milyon+</b>görüntülenme</small></a>
  <a href="#gta6"><span class="big">GTA 6 fragman sahnesi</span><small><b>21 bin+</b>izlenme</small></a>
  <a href="#portre"><span class="big">Portreler</span><small><b>6.800+</b>izlenme</small></a>
  <a href="#bmw"><span class="big">BMW M5 E60</span><small><b>1.300+</b>izlenme</small></a>
+</section>
+
+<section id="istanbul" class="proj pad">
+ <div class="head">
+  <div><div class="kind">Fotogrametriden mimari model</div><h2>İstanbul 3D</h2></div>
+  <p>Şehir fotogrametrisinde binalar yakından erimiş gibi görünür. Bu projede onları ölçülü, temiz ve oyunda kullanılabilir modellere çeviriyorum: taban izi, kütle, çatı, cephe parametreleri ve kural tabanlı inşa.</p>
+ </div>
+ <div class="is">
+  <h3>Zorlu Center</h3>
+  <p>Dört kule ve yeşil çatılı kabuk, parametrelerden yeniden kuruldu.</p>
+  <div class="cift"><figure><img src="ist_zorlu_once.jpg" width="568" height="484" loading="lazy" alt="Zorlu Center, fotogrametri"><figcaption>Fotogrametri</figcaption></figure><figure><img src="ist_zorlu_sonra.jpg" width="568" height="484" loading="lazy" alt="Zorlu Center, yeniden kurulan model"><figcaption>Yeniden kurulan model</figcaption></figure></div>
+ </div>
+ <div class="is dik">
+  <h3 lang="en">Fairmont Quasar</h3>
+  <p>Cephe ızgarası, kat boşlukları ve podyum referans fotoğraflara göre modellendi.</p>
+  <div class="cift"><figure><img src="ist_fairmont_once.jpg" width="792" height="1414" loading="lazy" alt="Fairmont Quasar, ilk sürüm"><figcaption>İlk sürüm</figcaption></figure><figure><img src="ist_fairmont_sonra.jpg" width="791" height="1414" loading="lazy" alt="Fairmont Quasar, yeni sürüm"><figcaption>Yeni sürüm</figcaption></figure></div>
+ </div>
+ <div class="is">
+  <h3>15 Temmuz Şehitler Köprüsü</h3>
+  <p>O-1 güzergâhı için korkuluk, bariyer ve aydınlatma direği kiti.</p>
+  <div class="cift"><figure><img src="ist_kopru_once.jpg" width="934" height="486" loading="lazy" alt="15 Temmuz Şehitler Köprüsü, ilk sürüm"><figcaption>İlk sürüm</figcaption></figure><figure><img src="ist_kopru_sonra.jpg" width="934" height="486" loading="lazy" alt="15 Temmuz Şehitler Köprüsü, yeni sürüm"><figcaption>Yeni sürüm</figcaption></figure></div>
+ </div>
+ <div class="meta"><div>Durum</div><div>Devam ediyor</div><div>Araçlar</div><div>Blender, Python, yapay zekâ destekli kodlama</div><div>Kaynak veri</div><div>İBB 3D şehir modeli</div></div>
 </section>
 
 <section id="icardi" class="proj dark pad">
