@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Dentband · Sunum</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-user-select:none;user-select:none}
+html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif;color:#fff}
+body.idle{cursor:none}
+#wrap{width:100vw;height:100vh;display:flex;align-items:center;justify-content:center;background:#000}
+#stage{position:relative;width:min(100vw,calc(100vh * 16 / 9));height:min(100vh,calc(100vw * 9 / 16));background:#3F8F7B;overflow:hidden;box-shadow:0 0 60px rgba(0,0,0,.6)}
+.layer{position:absolute;inset:0;width:100%;height:100%}
+.layer img,.layer video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;background:#3F8F7B}
+#vtitle{position:absolute;left:4.167%;top:5.556%;z-index:5;font-weight:700;color:#fff;line-height:1.05;letter-spacing:-.015em;text-shadow:0 2px 10px rgba(0,0,0,.18);pointer-events:none;display:none}
+#hint{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:25;background:rgba(4,32,26,.88);border:1px solid rgba(255,255,255,.18);color:#fff;padding:9px 18px;border-radius:999px;font-size:14px;font-weight:500;backdrop-filter:blur(8px);transition:opacity .45s;pointer-events:none}
+#hint.hide{opacity:0}
+#hud{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:6px;background:rgba(12,18,16,.84);border:1px solid rgba(255,255,255,.16);padding:6px 10px;border-radius:999px;backdrop-filter:blur(10px);transition:opacity .3s}
+body.idle #hud{opacity:0;pointer-events:none}
+#hud a,#hud button{background:transparent;border:0;color:#eef7f4;font:600 13px/1 inherit;padding:7px 11px;border-radius:999px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+#hud a:hover,#hud button:hover{background:rgba(255,255,255,.14)}
+#hud .sep{width:1px;height:16px;background:rgba(255,255,255,.2)}
+#counter{font-variant-numeric:tabular-nums;min-width:68px;text-align:center;font-size:13px;font-weight:600;color:#b8ddd3;padding:0 4px}
+#progress{position:fixed;bottom:0;left:0;height:3px;background:#3F8F7B;z-index:15;transition:width .2s ease-out;opacity:.65}
+body.idle #progress{opacity:0}
+#notes{position:fixed;right:18px;bottom:70px;width:min(420px,90vw);max-height:42vh;overflow:auto;z-index:22;background:rgba(10,16,14,.92);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.5;color:#eef7f4;display:none;backdrop-filter:blur(10px)}
+#notes.open{display:block}
+#notes h4{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#8cc8b8;margin-bottom:6px}
+#grid{position:fixed;inset:0;z-index:30;background:rgba(8,12,11,.95);overflow:auto;padding:24px;display:none}
+#grid.open{display:block}
+#grid-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;position:sticky;top:0;background:rgba(8,12,11,.92);padding:8px 0;backdrop-filter:blur(8px);z-index:2}
+#grid-head h2{font-size:18px;font-weight:700}
+#grid-close{background:#3F8F7B;color:#fff;border:0;border-radius:999px;padding:8px 16px;font-weight:600;cursor:pointer}
+#grid-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.gitem{position:relative;aspect-ratio:16/9;background:#1a2b27;border:2px solid transparent;border-radius:8px;overflow:hidden;cursor:pointer;transition:transform .15s,border-color .15s}
+.gitem:hover{transform:translateY(-2px);border-color:#7fd4be}
+.gitem.active{border-color:#ff632c}
+.gitem img{width:100%;height:100%;object-fit:cover;display:block}
+.gitem span{position:absolute;left:6px;bottom:6px;background:rgba(4,32,26,.88);color:#fff;font-size:12px;font-weight:700;padding:3px 7px;border-radius:5px}
+.gitem em{position:absolute;right:6px;top:6px;background:rgba(255,99,44,.9);color:#fff;font:700 10px/1 inherit;padding:3px 6px;border-radius:4px;font-style:normal}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="stage">
+    <div id="img-layer" class="layer"></div>
+    <div id="vid-layer" class="layer" style="display:none">
+      <video id="player" muted playsinline preload="auto"></video>
+    </div>
+    <div id="vtitle"></div>
+  </div>
+</div>
+
+<div id="hint">Tam ekran: <b>F</b> · İleri/Geri: <b>Oklar / Tık</b> · Tekrar: <b>R</b> · Slaytlar: <b>G</b></div>
+
+<div id="hud">
+  <a href="../" title="efekoroglu.com ana sayfasına dön">← Site</a>
+  <div class="sep"></div>
+  <button id="btn-prev" type="button" title="Önceki (←)">‹</button>
+  <span id="counter">1 / 41</span>
+  <button id="btn-next" type="button" title="Sonraki (→)">›</button>
+  <div class="sep"></div>
+  <button id="btn-replay" type="button" title="Videoyu tekrar oynat (R)" style="display:none">↻ Tekrar</button>
+  <button id="btn-grid" type="button" title="Tüm slaytlar (G)">⊞ Slaytlar</button>
+  <button id="btn-notes" type="button" title="Konuşmacı notu (N)">Not</button>
+  <button id="btn-fs" type="button" title="Tam ekran (F)">⛶ Tam ekran</button>
+</div>
+
+<div id="notes"><h4>Konuşmacı Notu</h4><div id="notes-body"></div></div>
+
+<div id="grid">
+  <div id="grid-head">
+    <h2>Dentband · Tüm Slaytlar (41)</h2>
+    <button id="grid-close" type="button">Kapat (Esc)</button>
+  </div>
+  <div id="grid-items"></div>
+</div>
+
+<div id="progress"></div>
+
+<script>
+const SLIDES = [{"num": 1, "type": "image", "src": "media/s01.jpg", "title": "", "notes": ""}, {"num": 2, "type": "image", "src": "media/s02.jpg", "title": "", "notes": ""}, {"num": 3, "type": "image", "src": "media/s03.jpg", "title": "", "notes": ""}, {"num": 4, "type": "image", "src": "media/s04.jpg", "title": "", "notes": ""}, {"num": 5, "type": "image", "src": "media/s05.jpg", "title": "", "notes": ""}, {"num": 6, "type": "image", "src": "media/s06.jpg", "title": "", "notes": ""}, {"num": 7, "type": "image", "src": "media/s07.jpg", "title": "", "notes": ""}, {"num": 8, "type": "image", "src": "media/s08.jpg", "title": "", "notes": ""}, {"num": 9, "type": "image", "src": "media/s09.jpg", "title": "", "notes": ""}, {"num": 10, "type": "image", "src": "media/s10.jpg", "title": "", "notes": ""}, {"num": 11, "type": "image", "src": "media/s11.jpg", "title": "", "notes": ""}, {"num": 12, "type": "image", "src": "media/s12.jpg", "title": "", "notes": ""}, {"num": 13, "type": "image", "src": "media/s13.jpg", "title": "", "notes": "Ürünün bütün hâli. Tıklayınca parçalarına ayrılır."}, {"num": 14, "type": "video", "src": "media/s14.mp4", "poster": "media/s14_poster.png", "title": "16 parça", "notes": "Standart montajda 16 parça bulunur. Kalın hortum için bir de seçenek başlık var, burada görünmüyor. Her tıkta bir parça yerine oturur."}, {"num": 15, "type": "video", "src": "media/s15.mp4", "poster": "media/s15_poster.png", "title": "İtici ve tel", "notes": "İtici önden, ince tel arkadan girer. İç mekanizmanın görülebilmesi için kızak saydam gösterildi. Tel düğmeyi içeride tutar."}, {"num": 16, "type": "video", "src": "media/s16.mp4", "poster": "media/s16_poster.png", "title": "Kam kapağı", "notes": "Bu kapak iticinin ve telin yerinden çıkmasını önler."}, {"num": 17, "type": "video", "src": "media/s17.mp4", "poster": "media/s17_poster.png", "title": "Kapak vidası", "notes": "Bir virgül altı milimetrelik küçük vida, kapağı kızağa sabitler."}, {"num": 18, "type": "video", "src": "media/s18.mp4", "poster": "media/s18_poster.png", "title": "Yay", "notes": "Basıp bırakınca düğmeyi dışarı iten parça."}, {"num": 19, "type": "video", "src": "media/s19.mp4", "poster": "media/s19_poster.png", "title": "Düğme ve pim", "notes": "Pim düğmeye takılıdır ve yayın içinden geçer. Raydaki çentiğe girip kızağı sabitler."}, {"num": 20, "type": "video", "src": "media/s20.mp4", "poster": "media/s20_poster.png", "title": "Arka tamamlayıcı", "notes": "Arkadan girer, telin ucunu kapatır. Kilit tamam."}, {"num": 21, "type": "video", "src": "media/s21.mp4", "poster": "media/s21_poster.png", "title": "Vida ve pul", "notes": "Halkanın içine yandan girer. Üstteki delik yalnız alyan anahtarı için."}, {"num": 22, "type": "video", "src": "media/s22.mp4", "poster": "media/s22_poster.png", "title": "Halka", "notes": "Vida kızağa sıkılır, halkaya değil. Halka çıkmaz ama serbestçe döner."}, {"num": 23, "type": "video", "src": "media/s23.mp4", "poster": "media/s23_poster.png", "title": "Gaga burç", "notes": "Halkaya yandan kayarak girer. Hortum sonra üstteki ağızdan bastırılır."}, {"num": 24, "type": "video", "src": "media/s24.mp4", "poster": "media/s24_poster.png", "title": "Raya girer", "notes": "Kızak bandın ucundan sürülür. Kilit açıkken kayar, yerine gelince kilitlenir."}, {"num": 25, "type": "video", "src": "media/s25.mp4", "poster": "media/s25_poster.png", "title": "Ray kapağı", "notes": "Kızağın raydan çıkmasını önler."}, {"num": 26, "type": "steps", "steps": ["media/s26_step0.jpg", "media/s26_step1.jpg", "media/s26_step2.jpg", "media/s26_step3.jpg", "media/s26_step4.jpg", "media/s26_step5.jpg", "media/s26_step6.jpg", "media/s26_step7.jpg", "media/s26_step8.jpg", "media/s26_step9.jpg"], "title": "Ray kapağı: montaj ve sökülmesi", "notes": ""}, {"num": 27, "type": "video", "src": "media/s27.mp4", "poster": "media/s27_poster.png", "title": "Kayış", "notes": "Bandın altından geçer, iki yuvadan çıkar, uçları altta cırtlanır."}, {"num": 28, "type": "video", "src": "media/s28.mp4", "poster": "media/s28_poster.png", "title": "Hortum", "notes": "Hortum üstteki ağızdan bastırılır, gaga burç onu tutar."}, {"num": 29, "type": "video", "src": "media/s29.mp4", "poster": "media/s29_poster.png", "title": "Kayar", "notes": "Düğmeye bas, bırak: kilit açılır. Kızak rayda sağa sola kayar. Tekrar basınca o çentikte kilitlenir."}, {"num": 30, "type": "video", "src": "media/s30.mp4", "poster": "media/s30_poster.png", "title": "Döner", "notes": "Halka 360 derece serbest. Hortum hangi yönden gelirse o yöne döner."}, {"num": 31, "type": "video", "src": "media/s31.mp4", "poster": "media/s31_poster.png", "title": "Bas, bırak", "notes": "Kilidin içi. Bas, bırak: yay düğmeyi iter, pim çentikten çıkar, kızak serbest. Tekrar bas: pim çentiğe girer, kilitlenir."}, {"num": 32, "type": "video", "src": "media/s32.mp4", "poster": "media/s32_poster.png", "title": "Tel nasıl çalışır?", "notes": "Kilit üstten gösteriliyor. Mavi olan yay teli, turuncu nokta ucu. İlk basışta tel kanalda aşağı iner, bırakınca kalbin çentiğine oturur: kilitli. İkinci basışta çentikten yukarı çıkar, bırakınca başa döner: serbest."}, {"num": 33, "type": "image", "src": "media/s33.jpg", "title": "", "notes": ""}, {"num": 34, "type": "image", "src": "media/s34.jpg", "title": "", "notes": "Malzeme ve kalıp tasarımı için başvuru kaynakları. TPU kullanım alanları https://www.lubrizol.com/industries/electronics-and-it/wearables • POM ve sürtünme https://www.celanese.com/news-and-media/2014/october/celanese-launches-hostaform-slidex-acetal-copolymer • Yan maça https://www.protolabs.com/en-gb/resources/design-tips/using-side-actions-in-moulding-design/"}, {"num": 35, "type": "image", "src": "media/s35.jpg", "title": "", "notes": ""}, {"num": 36, "type": "image", "src": "media/s36.jpg", "title": "", "notes": ""}, {"num": 37, "type": "image", "src": "media/s37.jpg", "title": "", "notes": ""}, {"num": 38, "type": "image", "src": "media/s38.jpg", "title": "", "notes": ""}, {"num": 39, "type": "image", "src": "media/s39.jpg", "title": "", "notes": ""}, {"num": 40, "type": "image", "src": "media/s40.jpg", "title": "", "notes": ""}, {"num": 41, "type": "image", "src": "media/s41.jpg", "title": "", "notes": ""}];
+let cur = 0;
+let subStep = 0;
+let notesOpen = false;
+let gridOpen = false;
+let gridBuilt = false;
+let idleTimer = null;
+
+const stage = document.getElementById('stage');
+const imgLayer = document.getElementById('img-layer');
+const vidLayer = document.getElementById('vid-layer');
+const player = document.getElementById('player');
+const vtitle = document.getElementById('vtitle');
+const counter = document.getElementById('counter');
+const progress = document.getElementById('progress');
+const btnReplay = document.getElementById('btn-replay');
+const notesBox = document.getElementById('notes');
+const notesBody = document.getElementById('notes-body');
+const gridEl = document.getElementById('grid');
+const gridItems = document.getElementById('grid-items');
+const hint = document.getElementById('hint');
+
+const imgCache = new Map();
+const vidPrefetched = new Set();
+
+function preloadImg(url) {
+  if (!url || imgCache.has(url)) return;
+  const im = new Image();
+  im.decoding = 'async';
+  im.src = url;
+  imgCache.set(url, im);
+}
+
+function preloadSlide(idx) {
+  if (idx < 0 || idx >= SLIDES.length) return;
+  const s = SLIDES[idx];
+  if (s.type === 'image') preloadImg(s.src);
+  else if (s.type === 'steps') s.steps.forEach(preloadImg);
+  else if (s.type === 'video') {
+    preloadImg(s.poster);
+    if (!vidPrefetched.has(s.src)) {
+      vidPrefetched.add(s.src);
+      const link = document.createElement('link');
+      link.rel = 'prefetch';
+      link.as = 'video';
+      link.href = s.src;
+      document.head.appendChild(link);
+    }
+  }
+}
+
+function resizeTitle() {
+  const sw = stage.clientWidth || window.innerWidth;
+  vtitle.style.fontSize = (sw * 0.0458) + 'px';
+}
+window.addEventListener('resize', resizeTitle);
+resizeTitle();
+
+function showSlide(idx, step = 0) {
+  idx = Math.max(0, Math.min(SLIDES.length - 1, idx));
+  cur = idx;
+  const s = SLIDES[cur];
+
+  if (s.type === 'steps') {
+    subStep = Math.max(0, Math.min(s.steps.length - 1, step));
+  } else {
+    subStep = 0;
+  }
+
+  // Update URL hash cleanly
+  if (location.hash !== '#' + s.num) {
+    history.replaceState(null, '', '#' + s.num);
+  }
+
+  // Update counter and progress
+  if (s.type === 'steps') {
+    counter.textContent = `${s.num} / ${SLIDES.length} (${subStep + 1}/${s.steps.length})`;
+  } else {
+    counter.textContent = `${s.num} / ${SLIDES.length}`;
+  }
+  progress.style.width = (((cur + 1) / SLIDES.length) * 100) + '%';
+
+  // Speaker notes
+  notesBody.textContent = s.notes || 'Bu slayt için konuşmacı notu yok.';
+
+  if (s.type === 'video') {
+    imgLayer.style.display = 'none';
+    vidLayer.style.display = 'block';
+    btnReplay.style.display = 'inline-flex';
+    vtitle.textContent = s.title || '';
+    vtitle.style.display = s.title ? 'block' : 'none';
+    resizeTitle();
+
+    player.pause();
+    player.poster = s.poster;
+    if (player.getAttribute('src') !== s.src) {
+      player.setAttribute('src', s.src);
+      player.load();
+    } else {
+      player.currentTime = 0;
+    }
+    const p = player.play();
+    if (p && p.catch) p.catch(() => {});
+  } else {
+    player.pause();
+    vidLayer.style.display = 'none';
+    imgLayer.style.display = 'block';
+    btnReplay.style.display = 'none';
+    vtitle.style.display = 'none';
+
+    const src = s.type === 'steps' ? s.steps[subStep] : s.src;
+    let im = imgLayer.firstElementChild;
+    if (!im) {
+      im = document.createElement('img');
+      imgLayer.appendChild(im);
+    }
+    im.src = src;
+    im.alt = `Slayt ${s.num}`;
+  }
+
+  // Prefetch neighbors
+  preloadSlide(cur + 1);
+  preloadSlide(cur + 2);
+  preloadSlide(cur - 1);
+
+  if (gridBuilt) {
+    gridItems.querySelectorAll('.gitem').forEach((el, i) => {
+      el.classList.toggle('active', i === cur);
+    });
+  }
+}
+
+function next() {
+  const s = SLIDES[cur];
+  if (s.type === 'steps' && subStep < s.steps.length - 1) {
+    showSlide(cur, subStep + 1);
+  } else if (cur < SLIDES.length - 1) {
+    showSlide(cur + 1, 0);
+  }
+}
+
+function prev() {
+  const s = SLIDES[cur];
+  if (s.type === 'steps' && subStep > 0) {
+    showSlide(cur, subStep - 1);
+  } else if (cur > 0) {
+    const prevSlide = SLIDES[cur - 1];
+    const lastSub = prevSlide.type === 'steps' ? prevSlide.steps.length - 1 : 0;
+    showSlide(cur - 1, lastSub);
+  }
+}
+
+function replay() {
+  if (SLIDES[cur].type === 'video') {
+    player.currentTime = 0;
+    player.play().catch(() => {});
+  }
+}
+
+function toggleFullscreen() {
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen().catch(() => {});
+  } else {
+    document.exitFullscreen().catch(() => {});
+  }
+}
+
+function toggleGrid(force) {
+  gridOpen = typeof force === 'boolean' ? force : !gridOpen;
+  if (gridOpen && !gridBuilt) {
+    gridBuilt = true;
+    SLIDES.forEach((s, i) => {
+      const div = document.createElement('div');
+      div.className = 'gitem' + (i === cur ? ' active' : '');
+      const thumb = s.type === 'video' ? s.poster : (s.type === 'steps' ? s.steps[0] : s.src);
+      div.innerHTML = `<img src="${thumb}" loading="lazy" alt="Slayt ${s.num}"><span>${s.num}${s.title ? ' · ' + s.title : ''}</span>${s.type === 'video' ? '<em>VİDEO</em>' : (s.type === 'steps' ? '<em>10 ADIM</em>' : '')}`;
+      div.addEventListener('click', () => { toggleGrid(false); showSlide(i, 0); });
+      gridItems.appendChild(div);
+    });
+  }
+  gridEl.classList.toggle('open', gridOpen);
+}
+
+function wakeHud() {
+  document.body.classList.remove('idle');
+  clearTimeout(idleTimer);
+  idleTimer = setTimeout(() => {
+    if (!gridOpen && !notesOpen) document.body.classList.add('idle');
+  }, 2200);
+}
+
+document.addEventListener('mousemove', wakeHud);
+document.addEventListener('touchstart', wakeHud, { passive: true });
+wakeHud();
+setTimeout(() => hint.classList.add('hide'), 3800);
+
+// Click on stage to advance (Shift+Click or Right-click goes back)
+stage.addEventListener('click', (e) => {
+  if (gridOpen) return;
+  if (e.shiftKey) prev(); else next();
+});
+stage.addEventListener('contextmenu', (e) => {
+  e.preventDefault();
+  if (!gridOpen) prev();
+});
+
+// Touch swipe support
+let touchX = null;
+stage.addEventListener('touchstart', (e) => { touchX = e.changedTouches[0].clientX; }, { passive: true });
+stage.addEventListener('touchend', (e) => {
+  if (touchX === null) return;
+  const dx = e.changedTouches[0].clientX - touchX;
+  touchX = null;
+  if (Math.abs(dx) > 45) { if (dx < 0) next(); else prev(); }
+}, { passive: true });
+
+// Buttons
+document.getElementById('btn-prev').addEventListener('click', (e) => { e.stopPropagation(); prev(); });
+document.getElementById('btn-next').addEventListener('click', (e) => { e.stopPropagation(); next(); });
+btnReplay.addEventListener('click', (e) => { e.stopPropagation(); replay(); });
+document.getElementById('btn-fs').addEventListener('click', (e) => { e.stopPropagation(); toggleFullscreen(); });
+document.getElementById('btn-grid').addEventListener('click', (e) => { e.stopPropagation(); toggleGrid(); });
+document.getElementById('grid-close').addEventListener('click', () => toggleGrid(false));
+document.getElementById('btn-notes').addEventListener('click', (e) => {
+  e.stopPropagation();
+  notesOpen = !notesOpen;
+  notesBox.classList.toggle('open', notesOpen);
+});
+
+// Keyboard (PowerPoint + Wireless Presenter Remote compatible)
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    if (gridOpen) { toggleGrid(false); e.preventDefault(); }
+    else if (notesOpen) { notesOpen = false; notesBox.classList.remove('open'); }
+    return;
+  }
+  if (gridOpen) return;
+  if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) {
+    e.preventDefault(); next();
+  } else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) {
+    e.preventDefault(); prev();
+  } else if (e.key === 'f' || e.key === 'F') {
+    e.preventDefault(); toggleFullscreen();
+  } else if (e.key === 'r' || e.key === 'R') {
+    e.preventDefault(); replay();
+  } else if (e.key === 'g' || e.key === 'G') {
+    e.preventDefault(); toggleGrid();
+  } else if (e.key === 'n' || e.key === 'N') {
+    e.preventDefault(); notesOpen = !notesOpen; notesBox.classList.toggle('open', notesOpen);
+  } else if (e.key === 'Home') {
+    e.preventDefault(); showSlide(0, 0);
+  } else if (e.key === 'End') {
+    e.preventDefault(); showSlide(SLIDES.length - 1, 0);
+  }
+});
+
+// Initial slide from hash
+const initNum = parseInt((location.hash || '').replace('#', ''), 10);
+showSlide(Number.isFinite(initNum) ? initNum - 1 : 0, 0);
+</script>
+</body>
+</html>

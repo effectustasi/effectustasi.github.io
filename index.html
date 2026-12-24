@@ -22,6 +22,8 @@ nav{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid
 nav a{text-decoration:none;font-weight:500;padding:8px 0}
 nav .links{display:flex;gap:22px;flex-wrap:wrap}
 nav .links a:hover,nav .links a:focus-visible{color:var(--red)}
+nav .links a.dentband{background:#3F8F7B;color:#fff;padding:6px 14px;border-radius:999px;font-weight:600;transition:background .2s}
+nav .links a.dentband:hover,nav .links a.dentband:focus-visible{background:#04201a;color:#fff}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--red);margin-inline-end:8px;vertical-align:1px}
 
 /* hero */
@@ -100,7 +102,7 @@ footer .row a{text-decoration:none}
  .frame{position:relative;top:auto;max-width:420px}
  .strip{grid-template-columns:repeat(5,minmax(120px,1fr));overflow-x:auto;scroll-snap-type:x mandatory}
  .strip a{scroll-snap-align:start}
- nav .links a:not(.ig){display:none}
+ nav .links a:not(.ig):not(.dentband){display:none}
  .index small{display:none}
 }
 @media(max-width:560px){.duo{grid-template-columns:minmax(0,1fr)}}
@@ -110,7 +112,7 @@ footer .row a{text-decoration:none}
 <body>
 
 <nav class="pad"><a href="#top"><span class="dot"></span>Ahmet Efe Köroğlu</a>
- <div class="links"><a href="#isler">İşler</a><a href="#istanbul">İstanbul</a><a href="#icardi">Icardi</a><a href="#forma">Formalar</a><a href="#gta6">GTA 6</a><a href="#portre">Portreler</a><a href="#bmw">BMW M5</a><a class="ig" href="https://www.instagram.com/effectustasii/">Instagram ↗</a></div>
+ <div class="links"><a class="dentband" href="dentband/">Dentband Sunum ↗</a><a href="#isler">İşler</a><a href="#istanbul">İstanbul</a><a href="#icardi">Icardi</a><a href="#forma">Formalar</a><a href="#gta6">GTA 6</a><a href="#portre">Portreler</a><a href="#bmw">BMW M5</a><a class="ig" href="https://www.instagram.com/effectustasii/">Instagram ↗</a></div>
 </nav>
 
 <header id="top" class="hero pad">
